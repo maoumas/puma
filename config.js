@@ -12,6 +12,7 @@ const TIENDA={
     pinones:{precio:16,activo:true,maximo:10},
     caja:{precio:18,activo:true,maximo:10},
     llavero:{precio:8,activo:true,maximo:10},
-    litofania:{precio:{'4x6':16,'5x7':22},activo:true}
+    // placa = solo la litofanía; marco = con marco impreso y base, sin luz; completa = con marco, caja y panel LED. Borra una opción para no ofrecerla
+    litofania:{precio:{'4x6':{placa:20,marco:29,completa:55},'5x7':{placa:28,marco:38}},activo:true}
   }
 };

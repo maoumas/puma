@@ -236,6 +236,20 @@ llavero(o,F,A){
     items:[{name:'Llavero',x:128-c,y:128,parts:[{name:'Placa',chunks:[{v:M.v}]},{name:'Letras',letter:true,chunks:[{v:L}]}]}],
     note:'Letras hacia arriba, sin soportes. Cambio de color en Z = 3 mm.'}}
 };
+// Marco simple con esquineros y base con dos ranuras (marco y panel de luz). W x H = medida de la placa
+function marco(W,H){
+  const rr=(w,h,r)=>{const o=[];for(const[x,y,a]of[[w/2-r,-h/2+r,-90],[w/2-r,h/2-r,0],[-w/2+r,h/2-r,90],[-w/2+r,-h/2+r,180]])for(let i=0;i<=8;i++){const t=(a+i*90/8)*Math.PI/180;o.push([x+r*Math.cos(t),y+r*Math.sin(t)])}return o};
+  const F=new Mesh(),R=new Mesh(),S=new Mesh(),D=8,l=2,O=rr(W+16,H+16,4),Oc=rr(W+15,H+15,3.5),V=rr(W-4,H-4,1),K=rr(W+.8,H+.8,.4);
+  F.cap(triangulate(Oc,[rev(V)]),0,false);F.wall(Oc,0,O,.5);F.wall(O,.5,O,D);F.wall(rev(V),0,rev(V),l);F.cap(triangulate(K,[rev(V)]),l,true);F.wall(rev(K),l,rev(K),D);F.cap(triangulate(O,[rev(K)]),D,true);
+  const E=[[.6,0],[18,0],[18,2.1],[2.1,2.1],[2.1,18],[0,18],[0,.6]],eq=triangulate(E,[]);R.cap(eq,0,false);R.cap(eq,2.4,true);R.wall(E,0,E,2.4);
+  // perfil (fondo, alto): ranura de 8,5 mm para el marco y de 5 mm, 20 mm detrás, para el panel de luz
+  const P=[[0,0],[62,0],[62,14],[47,14],[47,5],[42,5],[42,14],[22.5,14],[22.5,4],[14,4],[14,14],[0,14]],lar=Math.min(110,W*.8),q=triangulate(P,[]);S.cap(q,0,false);S.cap(q,lar,true);S.wall(P,0,P,lar);
+  const v=S.v.slice();for(let i=0;i<v.length;i+=3){const[x,y,z]=[S.v[i],S.v[i+1],S.v[i+2]];v[i]=z-lar/2;v[i+1]=x-31;v[i+2]=y}
+  // todo cabe en una placa: base y esquineros van dentro del hueco del marco
+  const pieza=(name,x,y,v)=>({name,x,y,parts:[{name,chunks:[{v}]}]}),bx=128,by=128,top=by+(H-4)/2;
+  return{items:[pieza('Marco',bx,by,F.v),pieza('Base',bx,by-(H-4)/2+36,v),...[0,1,2,3].map(i=>pieza('Esquinero '+(i+1),bx-42+i*22,top-23,R.v))],
+    note:'Todo sale en una placa, sin soportes, tal como viene. Mete la litofanía por detrás y pega los cuatro esquineros al marco para sujetarla. El marco entra en la ranura ancha de la base; la ranura de atrás sostiene un panel de luz delgado.'};
+}
 // Litofanía: g = luminancia 0..1 (nx x ny, fila 0 arriba), medidas en mm. Sale de pie, lista para imprimir en vertical.
 function litho(g,nx,ny,W,H,tmin=.8,tmax=3,border=2){
   const n=nx*ny,d=(i,j)=>{const x=i*W/(nx-1),y=j*H/(ny-1);return x<border||y<border||W-x<border||H-y<border?tmax:tmin+(1-g[(ny-1-j)*nx+i])*(tmax-tmin)};
@@ -247,6 +261,6 @@ function litho(g,nx,ny,W,H,tmin=.8,tmax=3,border=2){
   const m=[W/2,0,H/2];ring.forEach((p,i)=>{const q=ring[(i+1)%ring.length],a=F(...p),b=F(...q),c=Bk(...p),e=Bk(...q);tri(b,a,c);tri(b,c,e);tri(e,c,m)});
   return buf;
 }
-return {PROD,pack3mf,itemsStl,litho,build,stl,params,profile,Z};
+return {PROD,marco,pack3mf,itemsStl,litho,build,stl,params,profile,Z};
 })();
 if(typeof module!=='undefined')module.exports=Engine;
