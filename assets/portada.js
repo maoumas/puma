@@ -1,7 +1,7 @@
 (()=>{
 document.querySelectorAll('.card').forEach(c=>{const t=TIENDA.productos[c.dataset.p];c.hidden=!t.activo;c.querySelector('.pr').textContent=precio(c.dataset.p)});
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
-$('env').textContent=L('Flat US shipping & handling: '+usd(TIENDA.envio)+' per order.','Manejo y envío fijo en EE. UU.: '+usd(TIENDA.envio)+' por pedido.')+(TIENDA.envioGratisDesde?L(' Free on orders of ',' Gratis en compras desde ')+usd(TIENDA.envioGratisDesde)+'.':'');
+$('env').textContent=L('Flat US shipping & handling: '+usd(TIENDA.envio)+' per order.','Manejo y envío fijo en EE. UU.: '+usd(TIENDA.envio)+' por pedido.')+(TIENDA.envioGratisDesde?L(' Free on orders of ',' Gratis en compras desde ')+usd(TIENDA.envioGratisDesde)+L(' or more.','.'):'');
 $('ay').textContent=L('WhatsApp will open with your order written out. Just tap send. We confirm delivery and payment in the chat.','Se abrirá WhatsApp con el pedido escrito. Solo falta tocar enviar. La entrega y el pago se confirman por el chat.');
 function draw(){
   const a=Cart.get();$('tot').replaceChildren(...cuenta(a).flatMap(([k,v])=>[el('dt',{textContent:k}),el('dd',{textContent:v})]));$('vacio').hidden=!!a.length;$('lleno').hidden=!a.length;$('lista').replaceChildren(...a.map((i,k)=>{
