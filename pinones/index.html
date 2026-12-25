@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piñones con nombre | LS Creations</title><meta name="description" content="Un nombre en piñones que giran de verdad, en los colores que elijas.">
+<meta property="og:title" content="Piñones con nombre | LS Creations"><meta property="og:description" content="Un nombre en piñones que giran de verdad, en los colores que elijas."><meta property="og:image" content="https://sarapuma.com/assets/pinones.jpg">
+<link rel="icon" href="../assets/icono.png"><link rel="apple-touch-icon" href="../assets/icono.png"><link rel="stylesheet" href="../assets/estilo.css">
+</head><body data-producto="pinones">
+<header class="top"><div><a href="../"><img src="../assets/logo.png" alt="LS Creations, inicio" width="118" height="62" style="width:auto"></a><a class="cartlink" href="../#pedido">Pedido <b>0</b></a></div></header>
+<main>
+<a class="back" href="../">‹ Todos los modelos</a>
+<h1>Piñones con nombre</h1><p class="sub">Cada letra va en un piñón: gira uno y giran todos. Con agujero para llavero o cinta.</p>
+<div class="grid"><div class="stage"><canvas id="cv" role="img" aria-label="Vista previa en 3D"></canvas><div id="nogl" hidden>No se puede mostrar la vista 3D aquí, pero puedes hacer el pedido igual.</div><button id="spin" type="button">Girar</button></div>
+<div class="panel"><div><div class="row"><label for="name">Nombre</label><output id="cnt"></output></div><input id="name" type="text" value="Sophie" autocomplete="off" spellcheck="false" aria-describedby="lim"><small id="lim"></small></div>
+<p id="msg" class="msg" role="status" hidden></p>
+<fieldset><legend>Tipo de letra</legend><div class="seg"><label><input type="radio" name="font" value="slab" checked>Con remates</label><label><input type="radio" name="font" value="sans">Lisa</label></div><div class="row" style="margin-top:10px"><label for="up">Todo en mayúsculas</label><input id="up" type="checkbox" checked></div></fieldset>
+<fieldset><legend>Color principal: <span id="n1"></span></legend><div class="sw" id="s1" data-def="Morado"></div></fieldset>
+<fieldset><legend>Color de las letras: <span id="n2"></span></legend><div class="sw" id="s2"></div></fieldset>
+<div class="row"><span style="font-weight:600;font-size:.94rem">Cantidad</span><div class="qty"><button type="button" id="less" aria-label="Quitar uno">−</button><output id="q">1</output><button type="button" id="more" aria-label="Agregar uno">+</button></div></div><div class="row"><strong id="pr"></strong><output id="dim"></output></div><button id="add" class="main" type="button">Agregar al pedido</button><div id="done" class="done" role="status" hidden><strong>Agregado a tu pedido.</strong><a class="btn" href="../#pedido">Ver pedido y enviar</a><a href="../">Elegir otro modelo</a></div></div></div>
+</main>
+<script src="../config.js"></script>
+<script src="../assets/letras.js"></script>
+<script src="../assets/motor.js"></script>
+<script src="../assets/tienda.js"></script>
+<script src="../assets/visor.js"></script>
+<script src="../assets/producto.js"></script>
+</body></html>
