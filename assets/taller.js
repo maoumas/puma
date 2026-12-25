@@ -1,6 +1,6 @@
 (()=>{
 const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e},slug=s=>s.normalize('NFD').replace(/[^A-Za-z0-9]+/g,'');
-$('load').onclick=()=>{const a=leer($('ord').value);$('om').hidden=!!a.length;$('om').textContent='No encuentro artículos en ese mensaje. Pega el texto completo del pedido.';
+$('load').onclick=()=>{const a=leer($('ord').value);$('om').hidden=!!a.length;if(a.length)try{localStorage.setItem('factura_pedido',$('ord').value)}catch(e){}$('om').textContent='No encuentro artículos en ese mensaje. Pega el texto completo del pedido.';
   $('res').replaceChildren(...a.map((i,k)=>{
     const box=el('div',{className:'panel'},el('h3',{textContent:(k+1)+') '+INFO[i.p]}),el('pre',{textContent:lineas(i).join('\n')}));
     if(i.p==='litofania'){box.append(el('small',{textContent:'Placa: usa la sección Litofanía, más abajo, con la foto del cliente.'}));
@@ -13,7 +13,7 @@ $('load').onclick=()=>{const a=leer($('ord').value);$('om').hidden=!!a.length;$(
       const f=[i.p,slug(i.text)||'sinnombre',slug(i.c1),'letras',slug(i.c2)].join('_'),stl=(l,n)=>el('button',{type:'button',textContent:n,onclick:()=>save(new Blob([Engine.itemsStl(r.items,l)],{type:'model/stl'}),f+(l?'_letras':'_piezas')+'.stl')});
       box.append(el('button',{type:'button',className:'main',textContent:'Descargar 3MF (2 colores)',onclick:async()=>save(await Engine.pack3mf(INFO[i.p],r.items,cc),f+'.3mf')}),el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},stl(false,'STL piezas'),...(i.text?[stl(true,'STL letras')]:[])),el('small',{textContent:r.note}))}
     catch(e){box.append(el('p',{className:'msg',textContent:'No se pudo generar este artículo. Revisa el nombre.'}))}
-    return box}))};
+    return box}));if(a.length)$('res').prepend(el('a',{className:'btn main',href:'../factura/?pedido',textContent:'Hacer la factura de este pedido'}))};
 for(const t in TAM)for(const o of['vertical','horizontal'])$('lt').append(el('option',{value:t+'|'+o,textContent:TAMN[t][1]+' '+o}));
 let img=null;$('lf').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image();i.onload=()=>{img=i;$('lg').disabled=false;const h=i.naturalWidth>i.naturalHeight,r=Math.max(i.naturalWidth,i.naturalHeight)/Math.min(i.naturalWidth,i.naturalHeight);$('lt').value=(Math.abs(r-152/101)<Math.abs(r-177/126)?'4x6':'5x7')+'|'+(h?'horizontal':'vertical');$('lm').hidden=true};i.onerror=()=>{$('lm').textContent='No se pudo abrir esa imagen.';$('lm').hidden=false};i.src=URL.createObjectURL(f)};
 $('lg').onclick=()=>{const[t,o]=$('lt').value.split('|');let[W,H]=TAM[t];if(o==='horizontal')[W,H]=[H,W];const nx=Math.round(W/.3)+1,ny=Math.round(H/.3)+1,c=document.createElement('canvas');c.width=nx;c.height=ny;const x=c.getContext('2d'),s=Math.max(nx/img.naturalWidth,ny/img.naturalHeight),w=img.naturalWidth*s,h=img.naturalHeight*s;x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,nx,ny);x.drawImage(img,(nx-w)/2,(ny-h)/2,w,h);

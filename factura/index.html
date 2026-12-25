@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factura | LS Creations</title><meta name="description" content="Página interna para preparar facturas.">
+<meta property="og:title" content="Factura | LS Creations"><meta property="og:description" content="Página interna para preparar facturas."><meta property="og:image" content="https://sarapuma.com/assets/pinones.jpg">
+<link rel="icon" href="../assets/icono.png?v=8"><link rel="apple-touch-icon" href="../assets/icono.png?v=8"><link rel="stylesheet" href="../assets/estilo.css?v=8">
+</head><body>
+<header class="top"><div><a href="../es/"><img src="../assets/logo-ls.png" alt="LS Creations, inicio" width="118" height="62" style="width:auto"></a><div class="nav"><a class="cartlink" href="../es/#pedido">Pedido <b>0</b></a></div></div></header>
+<main>
+<a class="back" href="../taller/">‹ Taller</a>
+<h1>Factura</h1><p class="sub">Pega el pedido o llena los datos a mano. La factura sale en inglés, con tu diseño.</p>
+<div class="grid"><div style="min-width:0"><canvas id="hoja" role="img" aria-label="Vista previa de la factura" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px"></canvas></div>
+<div class="panel">
+<details id="pg" open><summary>Pegar pedido de WhatsApp</summary><textarea id="ord" aria-label="Mensaje del pedido"></textarea><button id="load" type="button" style="width:100%;margin-top:8px">Llenar factura</button></details>
+<p id="om" class="msg" role="status" hidden></p>
+<div class="row"><div><label for="num">Factura n.º</label><input id="num" type="text" maxlength="12"></div><div><label for="fecha">Fecha</label><input id="fecha" type="date" class="inp"></div></div>
+<div><label for="cli">Cliente (Billed to)</label><input id="cli" type="text" maxlength="60"></div>
+<div><label for="para">Concepto (For)</label><input id="para" type="text" maxlength="60" value="Personalized gifts"></div>
+<fieldset><legend>Artículos</legend><div id="its" style="display:grid;gap:12px"></div><button id="mas" type="button" style="width:100%;margin-top:12px">Agregar artículo</button></fieldset>
+<div><label for="env">Envío ($)</label><input id="env" type="number" class="inp" min="0" step="0.01" inputmode="decimal"><small>0 aparece como «Free».</small></div>
+<fieldset><legend>Tus datos <span>(se guardan en este navegador)</span></legend><div style="display:grid;gap:12px"><div><label for="zel">Zelle: teléfono o correo</label><input id="zel" type="text" maxlength="60" autocomplete="off"></div><div><label for="ig">Instagram</label><input id="ig" type="text" maxlength="40" placeholder="@usuario" autocomplete="off"></div></div></fieldset>
+<p id="falta" class="msg" role="status" hidden></p>
+<button id="comp" class="wa" type="button" hidden>Compartir PDF</button><button id="pdf" class="main" type="button">Descargar PDF</button><button id="nueva" type="button">Nueva factura</button>
+</div></div>
+</main>
+<script src="../config.js?v=8"></script>
+<script src="../assets/tienda.js?v=8"></script>
+<script src="../assets/factura.js?v=8"></script>
+</body></html>
