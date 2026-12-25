@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LS Creations: regalos con nombre, impresos en 3D</title><meta name="description" content="Elige un modelo, personalízalo con un nombre y tus colores, y haz tu pedido por WhatsApp.">
-<meta property="og:title" content="LS Creations: regalos con nombre, impresos en 3D"><meta property="og:description" content="Elige un modelo, personalízalo con un nombre y tus colores, y haz tu pedido por WhatsApp."><meta property="og:image" content="https://sarapuma.com/assets/pinones.jpg">
-<link rel="icon" href="assets/icono.png"><link rel="apple-touch-icon" href="assets/icono.png"><link rel="stylesheet" href="assets/estilo.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LS Creations: personalized 3D printed gifts</title><meta name="description" content="Choose a design, personalize it with a name and your colors, and order on WhatsApp."><link rel="alternate" hreflang="en" href="https://sarapuma.com/"><link rel="alternate" hreflang="es" href="https://sarapuma.com/es/">
+<meta property="og:title" content="LS Creations: personalized 3D printed gifts"><meta property="og:description" content="Choose a design, personalize it with a name and your colors, and order on WhatsApp."><meta property="og:image" content="https://sarapuma.com/assets/pinones.jpg">
+<link rel="icon" href="assets/icono.png"><link rel="apple-touch-icon" href="assets/icono.png"><link rel="stylesheet" href="assets/estilo.css?v=2">
 </head><body>
-<header class="top"><div><a href="./"><img src="assets/logo.png" alt="LS Creations, inicio" width="118" height="62" style="width:auto"></a><a class="cartlink" href="#pedido">Pedido <b>0</b></a></div></header>
+<header class="top"><div><a href="./"><img src="assets/logo.png" alt="LS Creations, home" width="118" height="62" style="width:auto"></a><div class="nav"><a class="lang" href="es/" lang="es" hreflang="es">Español</a><a class="cartlink" href="#pedido">Order <b>0</b></a></div></div></header>
 <main>
-<h1>Regalos con nombre, impresos en 3D</h1><p class="sub">Elige un modelo, ponle nombre y colores, y envía tu pedido por WhatsApp.</p>
-<div class="cards"><a class="card" href="pinones/" data-p="pinones"><img src="assets/pinones.jpg" alt="Seis piñones morados que forman el nombre Sophie" width="800" height="500"><div><h3>Piñones con nombre</h3><p>Gira uno y giran todas las letras.</p><span class="pr"></span><span class="go">Personalizar</span></div></a><a class="card" href="caja/" data-p="caja"><img src="assets/caja.jpg" alt="Cajita redonda turquesa con la tapa abierta" width="800" height="500"><div><h3>Cajita para joyas</h3><p>Tapa giratoria con cierre de imán.</p><span class="pr"></span><span class="go">Personalizar</span></div></a><a class="card" href="llavero/" data-p="llavero"><img src="assets/llavero.jpg" alt="Llavero azul con el nombre Sophie" width="800" height="500"><div><h3>Llavero con nombre</h3><p>Letras en relieve y argolla.</p><span class="pr"></span><span class="go">Personalizar</span></div></a><a class="card" href="litofania/" data-p="litofania"><img src="assets/litofania.jpg" alt="Placa iluminada con un paisaje de montañas" width="800" height="500"><div><h3>Litofanía con tu foto</h3><p>Tu foto aparece al encender la luz.</p><span class="pr"></span><span class="go">Personalizar</span></div></a></div>
-<h2 id="pedido">Tu pedido</h2>
-<div class="panel" id="vacio"><p style="margin:0">Todavía no has agregado nada. Elige un modelo para empezar.</p></div>
-<div class="grid" id="lleno" hidden><div class="panel"><div id="lista"></div></div>
-<div class="panel"><div><label for="quien">Tu nombre</label><input id="quien" type="text" autocomplete="name" maxlength="60"></div><div><label for="nota">Nota (opcional)</label><textarea id="nota" maxlength="400" placeholder="Fecha en que lo necesitas, entrega, dudas"></textarea></div>
-<p id="falta" class="msg" role="status" hidden></p><button id="wa" class="wa" type="button">Enviar pedido por WhatsApp</button><button id="copy" type="button">Copiar el pedido</button><small id="ay"></small><div id="fotos" hidden><strong>Después, envía la foto</strong><small>Mándala en el mismo chat.</small><div id="fb" style="display:grid;gap:8px;margin-top:8px"></div></div></div></div>
-<script>/* enlaces antiguos con ?nombre= */{const q=new URLSearchParams(location.search).get('nombre');if(q)location.replace('pinones/?nombre='+encodeURIComponent(q))}</script>
+<h1>Personalized 3D printed gifts</h1><p class="sub">Choose a design, add a name and colors, and send your order on WhatsApp.</p>
+    <div class="cards"><a class="card" href="pinones/" data-p="pinones"><img src="assets/pinones.jpg" alt="Six purple gears spelling the name Sophie" width="800" height="500"><div><h3>Spinning gear name</h3><p>Turn one and every letter spins.</p><span class="pr"></span><span class="go">Personalize</span></div></a><a class="card" href="caja/" data-p="caja"><img src="assets/caja.jpg" alt="Round teal box with its lid open" width="800" height="500"><div><h3>Jewelry box</h3><p>Swivel lid with a magnetic closure.</p><span class="pr"></span><span class="go">Personalize</span></div></a><a class="card" href="llavero/" data-p="llavero"><img src="assets/llavero.jpg" alt="Blue keychain with the name Sophie" width="800" height="500"><div><h3>Name keychain</h3><p>Raised letters, ready for your key ring.</p><span class="pr"></span><span class="go">Personalize</span></div></a><a class="card" href="litofania/" data-p="litofania"><img src="assets/litofania.jpg" alt="Lit panel showing a mountain landscape" width="800" height="500"><div><h3>Photo lithophane</h3><p>Your photo appears when you turn on the light.</p><span class="pr"></span><span class="go">Personalize</span></div></a></div><p id="env" style="margin:18px 0 0;color:var(--mute)"></p>
+    <h2 id="pedido">Your order</h2>
+    <div class="panel" id="vacio"><p style="margin:0">Nothing here yet. Choose a design to get started.</p></div>
+    <div class="grid" id="lleno" hidden><div class="panel"><div id="lista"></div></div>
+    <div class="panel"><dl class="tot" id="tot"></dl><div><label for="quien">Your name</label><input id="quien" type="text" autocomplete="name" maxlength="60"></div><div><label for="nota">Note (optional)</label><textarea id="nota" maxlength="400" placeholder="Date you need it, delivery ZIP code, questions"></textarea></div>
+    <p id="falta" class="msg" role="status" hidden></p><button id="wa" class="wa" type="button">Send order on WhatsApp</button><button id="copy" type="button">Copy order</button><small id="ay"></small><div id="fotos" hidden><strong>Then send the photo</strong><small>Send it in the same chat.</small><div id="fb" style="display:grid;gap:8px;margin-top:8px"></div></div></div></div>
+    <script>/* enlaces antiguos con ?nombre= */{const q=new URLSearchParams(location.search).get('nombre');if(q)location.replace('pinones/?nombre='+encodeURIComponent(q))}</script>
 </main>
-<script src="config.js"></script>
-<script src="assets/tienda.js"></script>
-<script src="assets/portada.js"></script>
+<script src="config.js?v=2"></script>
+<script src="assets/tienda.js?v=2"></script>
+<script src="assets/portada.js?v=2"></script>
 </body></html>

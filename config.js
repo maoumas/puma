@@ -1,15 +1,17 @@
 /* ====== AJUSTES DE LA TIENDA: puedes cambiar estos valores ====== */
 const TIENDA={
   nombre:'LS Creations',
-  whatsapp:'',   // tu número con código de país, solo cifras. Ej.: '13055551234'. Mientras esté vacío, el cliente debe elegir el chat
-  colores:[      // deja solo los filamentos que tengas
-    ['Morado','#7a5fd0'],['Azul','#2463c9'],['Celeste','#69b9e8'],['Turquesa','#159a8c'],['Verde','#2f9e57'],['Amarillo','#f2c928'],['Dorado','#c19a06'],['Naranja','#ee7d2b'],
-    ['Rojo','#cf2f36'],['Rosado','#ef8fb5'],['Blanco','#f4f4f0'],['Gris','#8f939b'],['Negro','#26262b']],
-  // precio: escribe por ejemplo '$15'. Vacío = 'Precio a confirmar'. activo:false esconde el modelo
+  whatsapp:'17862399943',   // código de país + número, solo cifras
+  envio:9.95,               // manejo y envío fijo por pedido, dentro de EE. UU. (dólares)
+  envioGratisDesde:0,       // ej.: 60 = envío gratis en compras de $60 o más. 0 = nunca
+  colores:[                 // deja solo los filamentos que tengas: [español, color, inglés]
+    ['Morado','#7a5fd0','Purple'],['Azul','#2463c9','Blue'],['Celeste','#69b9e8','Light blue'],['Turquesa','#159a8c','Teal'],['Verde','#2f9e57','Green'],['Amarillo','#f2c928','Yellow'],['Dorado','#c19a06','Gold'],['Naranja','#ee7d2b','Orange'],
+    ['Rojo','#cf2f36','Red'],['Rosado','#ef8fb5','Pink'],['Blanco','#f4f4f0','White'],['Gris','#8f939b','Gray'],['Negro','#26262b','Black']],
+  // precios en dólares. 0 = "Precio a confirmar". activo:false esconde el modelo de la portada
   productos:{
-    pinones:{precio:'',activo:true,maximo:10},
-    caja:{precio:'',activo:true,maximo:10},
-    llavero:{precio:'',activo:true,maximo:10},
-    litofania:{precio:'',activo:true}
+    pinones:{precio:16,activo:true,maximo:10},
+    caja:{precio:18,activo:true,maximo:10},
+    llavero:{precio:8,activo:true,maximo:10},
+    litofania:{precio:{'4x6':16,'5x7':22},activo:true}
   }
 };
